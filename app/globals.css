@@ -20,3 +20,367 @@ input:focus, textarea:focus, select:focus {
   box-shadow: 0 10px 26px rgba(10,27,51,.09);
   transform: translateY(-3px);
 }
+
+/* ---- RESPONSIVE UTILITIES ---- */
+.responsive-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.responsive-grid-1-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.responsive-grid-1-1-1 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+}
+
+.responsive-calc-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.responsive-quote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.topbar-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-left {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.header-nav {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #c8d3e6;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* ---- TABLET BREAKPOINT (768px) ---- */
+@media (max-width: 768px) {
+  .responsive-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .responsive-grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .responsive-grid-1-2 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .responsive-grid-1-1-1 {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .responsive-calc-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .responsive-quote-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .topbar-container {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .topbar-left {
+    gap: 12px;
+    width: 100%;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-nav {
+    display: none;
+    gap: 0;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Reduce font sizes on tablet */
+  h1 {
+    font-size: 42px !important;
+  }
+
+  h2 {
+    font-size: 32px !important;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 48px 0 !important;
+  }
+
+  .max-width-1180 {
+    padding: 0 16px !important;
+  }
+}
+
+/* ---- MOBILE BREAKPOINT (480px) ---- */
+@media (max-width: 480px) {
+  .responsive-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .responsive-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .responsive-grid-1-1-1 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .responsive-calc-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .responsive-quote-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .topbar-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topbar-left {
+    gap: 10px;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .topbar-right {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topbar-left span,
+  .topbar-right a {
+    font-size: 12px;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  h1 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+
+  h3 {
+    font-size: 18px !important;
+  }
+
+  p {
+    font-size: 14px !important;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 32px 0 !important;
+  }
+
+  .max-width-1180 {
+    padding: 0 12px !important;
+  }
+
+  /* Buttons on mobile */
+  button {
+    font-size: 14px !important;
+    padding: 12px 16px !important;
+  }
+
+  /* Fleet grid */
+  .responsive-grid-3 {
+    gap: 12px;
+  }
+
+  /* Form inputs */
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  /* Sticky header adjustments */
+  header {
+    padding: 12px 16px !important;
+  }
+
+  /* Hide logo text on mobile */
+  .logo-text {
+    display: none;
+  }
+
+  /* Stack navigation items */
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Vehicle selector wrapping */
+  .vehicle-buttons {
+    gap: 6px;
+  }
+
+  /* Table responsive */
+  .comparison-table {
+    overflow-x: auto;
+  }
+}
+
+/* ---- SMALL MOBILE BREAKPOINT (360px) ---- */
+@media (max-width: 360px) {
+  h1 {
+    font-size: 22px !important;
+  }
+
+  h2 {
+    font-size: 18px !important;
+  }
+
+  .topbar-container {
+    gap: 8px;
+  }
+
+  .nav-toggle {
+    font-size: 20px;
+  }
+
+  /* Comparison table on tiny screens */
+  .comparison-table {
+    grid-template-columns: 1fr 40px 40px !important;
+    font-size: 10px;
+  }
+
+  .comparison-table > div {
+    padding: 10px 4px !important;
+  }
+}
+
+/* Additional responsive tweaks for better mobile experience */
+@media (max-width: 768px) {
+  /* Comparison table header adjustments */
+  .comparison-table > div:nth-child(2),
+  .comparison-table > div:nth-child(3) {
+    font-size: 14px;
+    padding: 14px 6px !important;
+  }
+
+  /* Stats card padding */
+  .stats-grid > div {
+    padding: 16px 12px !important;
+  }
+
+  /* Reduce section padding */
+  #services,
+  #fleet,
+  #reviews,
+  #quote {
+    padding: 48px 0 !important;
+  }
+
+  /* Testimonial card padding */
+  .svc-card {
+    padding: 16px !important;
+  }
+
+  /* Form row responsive */
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+}

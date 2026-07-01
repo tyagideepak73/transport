@@ -282,12 +282,12 @@ export default function Home() {
     <div style={rootStyle}>
       {/* TOP BAR */}
       <div style={s('background:#06101f;color:#c8d3e6;font-size:13px;font-weight:500')}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between')}>
-          <div style={s('display:flex;gap:20px;align-items:center;flex-wrap:wrap')}>
+        <div className="topbar-container" style={s('max-width:1180px;margin:0 auto;padding:8px 24px')}>
+          <div className="topbar-left" style={s('display:flex;gap:20px;align-items:center;flex-wrap:wrap')}>
             <span style={s('display:flex;gap:7px;align-items:center')}>📍 Sector 34, Gurugram, Haryana 122001</span>
             <span style={s('display:flex;gap:7px;align-items:center;color:#8ea3c4')}>Mon–Sat 8:00–20:00 · 24/7 Dispatch</span>
           </div>
-          <div style={s('display:flex;gap:16px;align-items:center')}>
+          <div className="topbar-right" style={s('display:flex;gap:16px;align-items:center')}>
             <a href="tel:+911244567890" style={s('color:#fff;text-decoration:none;font-weight:600')}>☎ +91 124 456 7890</a>
             <a href="https://wa.me/919812345678" target="_blank" rel="noreferrer" style={s('color:#0A1B33;text-decoration:none;font-weight:700;background:#25D366;padding:4px 12px;border-radius:4px;display:flex;gap:6px;align-items:center')}>WhatsApp</a>
           </div>
@@ -299,14 +299,20 @@ export default function Home() {
 
       {/* HEADER */}
       <header style={s('position:sticky;top:0;z-index:1000;background:#0A1B33;border-bottom:1px solid rgba(255,255,255,.08)')}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px')}>
+        <div style={s('max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px')}}>
+          <style>{`
+            @media (max-width: 768px) {
+              header { padding: 12px 16px !important; }
+              .logo-text { display: none; }
+            }
+          `}</style>
           <a href="#home" style={s('display:flex;align-items:center;gap:12px;text-decoration:none')}>
             <div style={s("width:44px;height:44px;background:var(--accent,#EC5A5A);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:26px;color:#fff;transform:skewX(-6deg)")}>DT</div>
             <div style={s('line-height:1')}>
               <div style={s("font-family:'Barlow Condensed';font-weight:800;font-size:24px;letter-spacing:.02em;color:#fff;text-transform:uppercase")}>Deepak Transport</div>
             </div>
           </a>
-          <nav style={s('display:flex;gap:26px;align-items:center')}>
+          <nav className="header-nav" style={s('display:flex;gap:26px;align-items:center')}>
             {NAV.map(([href, label]) => (
               <a key={href} href={href} style={s('color:#c8d3e6;text-decoration:none;font-weight:600;font-size:15px')}>{label}</a>
             ))}
@@ -319,7 +325,7 @@ export default function Home() {
       <section id="home" style={s('position:relative;background:#0A1B33;color:#fff;overflow:hidden')}>
         <div style={s('position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0d233f 0,#0d233f 22px,#0a1c33 22px,#0a1c33 44px);opacity:.5')} />
         <div style={s('position:absolute;top:-80px;right:-60px;width:420px;height:420px;background:radial-gradient(circle,var(--accent,#EC5A5A) 0%,transparent 70%);opacity:.22')} />
-        <div style={s('position:relative;max-width:1180px;margin:0 auto;padding:78px 24px 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center')}>
+        <div className="hero-grid" style={s('position:relative;max-width:1180px;margin:0 auto;padding:78px 24px 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center')}>
           <div style={s('animation:dt-rise .6s ease both')}>
             <h1 style={s("font-family:'Barlow Condensed';font-weight:800;font-size:64px;line-height:.98;letter-spacing:.005em;margin:0 0 20px;text-transform:uppercase")}>
               Moving India&apos;s<br />freight, <span style={s('color:var(--accent,#EC5A5A)')}>on time.</span>
@@ -327,7 +333,7 @@ export default function Home() {
             <p style={s('font-size:19px;line-height:1.5;color:#b7c4da;max-width:520px;margin:0 0 32px')}>
               From a single Tata Ace to 32-ft multi-axle containers, Deepak Transport keeps your cargo moving across India from our Gurugram hub. With a 500+ vehicle network, real-time route planning and a 24/7 dispatch desk, we deliver full-truckload, part-load and container freight safely, on schedule and at a fair price — every single trip.
             </p>
-            <div style={s('display:flex;gap:14px;flex-wrap:wrap')}>
+            <div className="hero-actions" style={s('display:flex;gap:14px;flex-wrap:wrap')}>
               <a href="#calculator" style={s('background:var(--accent,#EC5A5A);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:6px;display:flex;align-items:center;gap:9px')}>Calculate Distance →</a>
               <a href="#quote" style={s('background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:6px')}>Request a Quote</a>
             </div>
@@ -345,8 +351,17 @@ export default function Home() {
       </section>
 
       {/* STATS */}
-      <section style={s('background:var(--accent,#EC5A5A)')}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)')}>
+      <section style={s('background:var(--accent,#EC5A5A)')}}>
+        <div style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)')}}
+          className="stats-grid">
+          <style>{`
+            @media (max-width: 768px) {
+              .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            }
+            @media (max-width: 480px) {
+              .stats-grid { grid-template-columns: 1fr !important; }
+            }
+          `}</style>
           {STATS.map((st) => (
             <div key={st.label} style={s('padding:26px 18px;text-align:center;border-right:1px solid rgba(255,255,255,.18)')}>
               <div style={s("font-family:'Barlow Condensed';font-weight:800;font-size:40px;color:#fff;line-height:1")}>{st.value}</div>
@@ -365,7 +380,7 @@ export default function Home() {
             <p style={s('color:#5A6B82;font-size:17px;margin:12px 0 0')}>Enter pickup and drop locations to see road distance, estimated drive time and an indicative fare.</p>
           </div>
 
-          <div style={s('display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:stretch')}>
+          <div className="responsive-calc-grid" style={s('display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:stretch')}>
             {/* controls */}
             <div style={s('background:#fff;border:1px solid #E2E8F2;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 2px 10px rgba(10,27,51,.05)')}>
               <div style={s('position:relative;display:flex;flex-direction:column;gap:12px')}>
@@ -383,7 +398,7 @@ export default function Home() {
 
               <div>
                 <label style={s('display:block;font-weight:700;font-size:13px;color:#0A1B33;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em')}>Vehicle Type</label>
-                <div style={s('display:flex;flex-wrap:wrap;gap:8px')}>
+                <div className="vehicle-buttons" style={s('display:flex;flex-wrap:wrap;gap:8px')}>
                   {VEHICLES.map((v, i) => (
                     <button
                       key={v.name}
@@ -448,7 +463,7 @@ export default function Home() {
             <div style={s('color:var(--accent,#EC5A5A);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:8px')}>What we haul</div>
             <h2 style={s("font-family:'Barlow Condensed';font-weight:800;font-size:46px;margin:0;color:#0A1B33;text-transform:uppercase;line-height:1")}>End-to-end road logistics</h2>
           </div>
-          <div style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:20px')}>
+          <div className="responsive-grid-3" style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:20px')}>
             {SERVICES.map((sv) => (
               <div key={sv.title} className="svc-card" style={s('border:1px solid #E2E8F2;border-radius:10px;padding:26px;background:#fff')}>
                 <div style={s('width:48px;height:48px;border-radius:8px;background:color-mix(in srgb, var(--accent,#EC5A5A) 12%, transparent);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px')}>{sv.icon}</div>
@@ -467,14 +482,14 @@ export default function Home() {
             <h2 style={s("font-family:'Barlow Condensed';font-weight:800;font-size:46px;margin:0;color:#0A1B33;text-transform:uppercase;line-height:1")}>Why choose us?</h2>
             <p style={s('color:#5A6B82;font-size:17px;margin:12px 0 0')}>A 500+ truck network built to move your freight better than the rest.</p>
           </div>
-          <div style={s('background:#fff;border:1px solid #E2E8F2;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(10,27,51,.06)')}>
-            <div style={s('display:grid;grid-template-columns:1fr 150px 150px;align-items:center;border-bottom:1px solid #E2E8F2')}>
+          <div style={s('background:#fff;border:1px solid #E2E8F2;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(10,27,51,.06)')}}>
+            <div className="comparison-table" style={s('display:grid;grid-template-columns:1fr 150px 150px;align-items:center;border-bottom:1px solid #E2E8F2')}>
               <div style={s('padding:20px 26px')} />
               <div style={s("padding:20px 12px;text-align:center;background:var(--accent,#EC5A5A);color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em")}>Deepak</div>
               <div style={s("padding:20px 12px;text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:20px;color:#7688a0;text-transform:uppercase")}>Others</div>
             </div>
             {COMPARE.map((label) => (
-              <div key={label} style={s('display:grid;grid-template-columns:1fr 150px 150px;align-items:center;border-bottom:1px solid #EEF1F6')}>
+              <div key={label} className="comparison-table" style={s('display:grid;grid-template-columns:1fr 150px 150px;align-items:center;border-bottom:1px solid #EEF1F6')}>
                 <div style={s('padding:18px 26px;font-size:16px;font-weight:600;color:#0A1B33')}>{label}</div>
                 <div style={s('padding:18px 12px;display:flex;justify-content:center')}>
                   <div style={s('width:30px;height:30px;border-radius:50%;background:#1F9D57;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800')}>✓</div>
@@ -498,7 +513,7 @@ export default function Home() {
             </div>
             <a href="#quote" style={s('color:var(--accent,#EC5A5A);text-decoration:none;font-weight:700;font-size:15px')}>See availability →</a>
           </div>
-          <div style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:20px')}>
+          <div className="responsive-grid-3" style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:20px')}>
             {FLEET.map((f) => (
               <div key={f.name} style={s('background:#0e2545;border:1px solid rgba(255,255,255,.09);border-radius:10px;overflow:hidden')}>
                 <div style={s('aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#13294a 0 14px,#102542 14px 28px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:12px;color:#6f86ab')}>[ {f.name} ]</div>
@@ -525,7 +540,7 @@ export default function Home() {
               <span style={s('color:#F5A623;font-size:19px;letter-spacing:2px')}>★★★★★</span> 4.8 / 5 average from 1,200+ shipments
             </div>
           </div>
-          <div style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:22px')}>
+          <div className="responsive-grid-3" style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:22px')}>
             {TESTIMONIALS.map((t) => (
               <div key={t.name} style={s('border:1px solid #E2E8F2;border-radius:12px;padding:28px;background:#F4F6FA;display:flex;flex-direction:column;gap:16px')}>
                 <div style={s('color:#F5A623;font-size:18px;letter-spacing:3px')}>★★★★★</div>
@@ -545,7 +560,7 @@ export default function Home() {
 
       {/* QUOTE */}
       <section id="quote" style={s('background:#F4F6FA;padding:74px 0')}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start')}>
+        <div className="responsive-quote-grid" style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start')}>
           <div>
             <div style={s('color:var(--accent,#EC5A5A);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:8px')}>Get a quote</div>
             <h2 style={s("font-family:'Barlow Condensed';font-weight:800;font-size:46px;margin:0 0 16px;color:#0A1B33;text-transform:uppercase;line-height:1")}>Tell us about<br />your shipment</h2>
@@ -589,7 +604,7 @@ export default function Home() {
 
       {/* CONTACT / FOOTER */}
       <footer id="contact" style={s('background:#06101f;color:#c8d3e6;padding:56px 0 0')}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px')}>
+        <div className="responsive-grid-1-1-1" style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px')}>
           <div>
             <div style={s('display:flex;align-items:center;gap:12px;margin-bottom:16px')}>
               <div style={s("width:40px;height:40px;background:var(--accent,#EC5A5A);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:22px;color:#fff;transform:skewX(-6deg)")}>DT</div>
