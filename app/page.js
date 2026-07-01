@@ -299,7 +299,7 @@ export default function Home() {
 
       {/* HEADER */}
       <header style={s('position:sticky;top:0;z-index:1000;background:#0A1B33;border-bottom:1px solid rgba(255,255,255,.08)')}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px')}}>
+        <div style={s('max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px')}>
           <style>{`
             @media (max-width: 768px) {
               header { padding: 12px 16px !important; }
@@ -351,8 +351,8 @@ export default function Home() {
       </section>
 
       {/* STATS */}
-      <section style={s('background:var(--accent,#EC5A5A)')}}>
-        <div style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)')}}
+      <section style={s('background:var(--accent,#EC5A5A)')}>
+        <div style={s('max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)')}
           className="stats-grid">
           <style>{`
             @media (max-width: 768px) {
@@ -482,7 +482,7 @@ export default function Home() {
             <h2 style={s("font-family:'Barlow Condensed';font-weight:800;font-size:46px;margin:0;color:#0A1B33;text-transform:uppercase;line-height:1")}>Why choose us?</h2>
             <p style={s('color:#5A6B82;font-size:17px;margin:12px 0 0')}>A 500+ truck network built to move your freight better than the rest.</p>
           </div>
-          <div style={s('background:#fff;border:1px solid #E2E8F2;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(10,27,51,.06)')}}>
+          <div style={s('background:#fff;border:1px solid #E2E8F2;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(10,27,51,.06)')}>
             <div className="comparison-table" style={s('display:grid;grid-template-columns:1fr 150px 150px;align-items:center;border-bottom:1px solid #E2E8F2')}>
               <div style={s('padding:20px 26px')} />
               <div style={s("padding:20px 12px;text-align:center;background:var(--accent,#EC5A5A);color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em")}>Deepak</div>
